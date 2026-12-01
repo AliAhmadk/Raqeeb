@@ -1,0 +1,23 @@
+# Blueprint لمنصة Render: يبني من Dockerfile ويربط قرصاً دائماً لقاعدة البيانات والملفات المرفوعة.
+# القرص الدائم يتطلب خطة مدفوعة (starter فما فوق).
+services:
+  - type: web
+    name: raqeeb
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    disk:
+      name: raqeeb-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: RAQEEB_DB
+        value: /var/data/raqeeb.db
+      - key: DIFY_BASE_URL
+        value: https://api.dify.ai/v1
+      - key: DIFY_TIMEOUT
+        value: "45"
+      - key: DIFY_API_KEY
+        sync: false   # تُدخل القيمة يدوياً في لوحة Render ولا تُرفع إلى GitHub
