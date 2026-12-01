@@ -1,5 +1,5 @@
 (()=>{'use strict';
-const API='/api/v1',$=s=>document.querySelector(s),view=$('#view');
+const API=(window.RAQEEB_API||'')+'/api/v1',$=s=>document.querySelector(s),view=$('#view');
 let lang=localStorage.getItem('raqeeb-lang')||'ar',classes=[],regState={q:'',cls:'',page:1};
 const T=(k,...a)=>{const v=(I18N[lang][k]??I18N.ar[k]??k);return typeof v==='function'?v(...a):v};
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
