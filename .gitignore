@@ -1,0 +1,11 @@
+.env
+*.db
+*.db-*
+__pycache__/
+.pytest_cache/
+data/logos/
+data/sounds/
+data/uploads/
+data/saip_sounds/*
+!data/saip_sounds/.gitkeep
+.DS_Store
