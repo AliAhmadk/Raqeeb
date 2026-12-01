@@ -1,0 +1,16 @@
+{
+  "name": "Raqeeb",
+  "image": "mcr.microsoft.com/devcontainers/python:1-3.11-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "onCreateCommand": "sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg && pip install -r requirements.txt",
+  "postStartCommand": "bash scripts/codespace_start.sh",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Raqeeb", "onAutoForward": "openBrowser" }
+  },
+  "secrets": {
+    "DIFY_API_KEY": { "description": "مفتاح تطبيق Dify (اختياري، لتفعيل المساعد الذكي)" }
+  }
+}
